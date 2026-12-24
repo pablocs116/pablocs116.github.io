@@ -2,9 +2,9 @@
 
 Documento permanente (no se regenera como CLAUDE_CODE_TASKS.md). La tarea automática debe leerlo en cada ejecución, antes de añadir contribuciones nuevas.
 
-## Estado actual (2026-11-13)
-Diseño v1: un grupo por repo (`contributionGroups` en el template de `index.html`) con cabecera `owner/name`, contador ("N merged PRs"), una línea de resumen del repo y todas las PRs listadas debajo, de la más reciente a la más antigua. Sin colapsar nada.
-Inventario (2026-12-24): 2 repos, 10 PRs (TransformerLens 6, SAELens 4), más 3 menores mostradas como contador en la cabecera (TransformerLens +1 test fix; SAELens +2 test config, test coverage). Umbral 1 superado con TransformerLens #2119: propuesta de rediseño pendiente en CLAUDE_CODE_TASKS.md.
+## Estado actual (2026-12-24)
+Diseño v2 (opción A, aprobada por Pablo el 2026-12-24): un grupo por repo (`contributionGroups` en el template de `index.html`) con cabecera `owner/name`, contador ("N merged PRs"), una línea de resumen del repo y las 3 PRs más recientes. El resto queda dentro de un `<details>` nativo ("+ show N earlier PRs"), de la más reciente a la más antigua. El reparto en 3 + resto lo hace una función sobre `contributionGroups` en los datos del template: al añadir una PR basta con ponerla la primera en `prs`.
+Inventario (2026-12-24): 2 repos, 11 PRs (TransformerLens 6, SAELens 5), más 3 menores mostradas como contador en la cabecera (TransformerLens +1 test fix; SAELens +2 test config, test coverage).
 
 ## Paso 0 — ¿Contribución mayor o menor?
 Las filas de la sección sirven para que quien lea vea, en una frase, **qué aportó Pablo a la librería**. Antes de añadir una PR mergeada, clasifícala con esta pregunta:
@@ -26,7 +26,7 @@ Las menores no se listan una a una, pero **cuentan en su repo**, para que se vea
 ## Paso 1 — Cuándo hace falta un diseño nuevo
 Antes de añadir una entrada, cuenta lo que habría en la sección **después** de añadirla (fuente: `known_contributions` con status "applied" o "queued" en `state.json`). Si se cumple **cualquiera** de estos umbrales, el diseño v1 ya no vale:
 
-1. **Un repo con más de 5 PRs.** El grupo deja de leerse de un vistazo.
+1. **Un repo con más de 12 PRs** (umbral ajustado al diseño v2). El desplegable deja de leerse de un vistazo.
 2. **4 o más repos**, o **más de 12 PRs en total.** La sección pasa de ~2 pantallas de móvil (375 px) y entierra las secciones de abajo.
 3. **Pablo lo pide**, o una PR nueva no cabe bien en ninguna fila ni grupo existente (por ejemplo, una contribución que no es PR: issue, release, mantenimiento).
 
